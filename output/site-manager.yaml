@@ -8,161 +8,6 @@ servers:
 security:
   - apiKey: []
 paths:
-  /v1/hosts:
-    get:
-      operationId: listhosts
-      summary: List Hosts
-      description: "Retrieves a list of all hosts associated with the UI account making the API call. Note: The structure of userData and reportedState fields may vary depending on the UniFi OS or Network Server version. The example provided is based on UniFi OS 4.1.13."
-      tags:
-        - Site Manager
-      parameters:
-        - name: pageSize
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Number of items to return per page
-        - name: nextToken
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Token for pagination to retrieve the next set of results
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        id:
-                          type: string
-                          description: Unique identifier of the host device
-                        hardwareId:
-                          type: string
-                          description: Hardware identifier of the device
-                        type:
-                          type: string
-                          description: "Type of the device (console, network-server)"
-                        ipAddress:
-                          type: string
-                          description: Current IP address of the device
-                        owner:
-                          type: boolean
-                          description: Indicates if the current user is the owner of this device
-                        isBlocked:
-                          type: boolean
-                          description: Indicates if the device is blocked from cloud access
-                        registrationTime:
-                          type: string
-                          description: Time in RFC3339 format when the device was registered to the cloud
-                        lastConnectionStateChange:
-                          type: string
-                          description: Time in RFC3339 format when the connection state last changed
-                        latestBackupTime:
-                          type: string
-                          description: Time in RFC3339 format of the latest device backup
-                        userData:
-                          type: string
-                          description: User-specific data associated with the device including permissions and role information
-                        reportedState:
-                          type: string
-                          description: "Device's reported state information"
-                    description: "Generic response data, specific schema depends on the endpoint"
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-                  nextToken:
-                    type: string
-                    description: Pagination token for fetching the next set of results
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "502":
-          description: Bad Gateway
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
   "/v1/hosts/{id}":
     get:
       operationId: gethostbyid
@@ -249,367 +94,6 @@ paths:
                     description: Request trace identifier
         "404":
           description: Not Found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "502":
-          description: Bad Gateway
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-  /v1/sites:
-    get:
-      operationId: listsites
-      summary: List Sites
-      description: "Retrieves a list of all sites (from hosts running the UniFi Network application) associated with the UI account making the API call. Note: The structure of the meta and statistics fields may vary depending on the UniFi Network version. The example provided is based on UniFi OS 4.1.13."
-      tags:
-        - Site Manager
-      parameters:
-        - name: pageSize
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Number of items to return per page
-        - name: nextToken
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Token for pagination to retrieve the next set of results
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        siteId:
-                          type: string
-                          description: Unique identifier of the site
-                        hostId:
-                          type: string
-                          description: Unique identifier of the host device managing this site
-                        meta:
-                          type: string
-                          description: "Site metadata including name, description, timezone, and gateway MAC address. Structure may vary depending on the UniFi Network version"
-                        statistics:
-                          type: string
-                          description: "Site statistics including device counts, client counts, and network performance metrics. Structure may vary depending on the UniFi Network version"
-                        permission:
-                          type: string
-                          description: "Permission level of the current user for this site (admin, readonly, etc.)"
-                        isOwner:
-                          type: boolean
-                          description: Indicates if the current user is the owner of this site
-                    description: "Generic response data, specific schema depends on the endpoint"
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-                  nextToken:
-                    type: string
-                    description: Pagination token for fetching the next set of results
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "502":
-          description: Bad Gateway
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-  /v1/devices:
-    get:
-      operationId: listdevices
-      summary: List Devices
-      description: "Retrieves a list of UniFi devices managed by hosts where the UI account making the API call is the owner or a super admin. Note: The structure of the devices.uidb field may vary depending on the UniFi OS or Network Server version. The example provided is based on UniFi OS 4.1.13."
-      tags:
-        - Site Manager
-      parameters:
-        - name: "hostIds[]"
-          in: query
-          required: false
-          schema:
-            type: array
-            items:
-              type: string
-          description: List of host IDs to filter the results
-        - name: time
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Last processed timestamp of devices in RFC3339 format
-        - name: pageSize
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Number of items to return per page
-        - name: nextToken
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Token for pagination to retrieve the next set of results
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        hostId:
-                          type: string
-                          description: Unique identifier of the host device
-                        hostName:
-                          type: string
-                          description: Name of the host device
-                        devices:
-                          type: array
-                          items:
-                            type: object
-                            properties:
-                              id:
-                                type: string
-                                description: Unique identifier of the device
-                              mac:
-                                type: string
-                                description: MAC address of the device
-                              name:
-                                type: string
-                                description: User-defined name of the device
-                              model:
-                                type: string
-                                description: Model name of the device
-                              shortname:
-                                type: string
-                                description: "Short identifier of the device model (e.g., UDMPROSE)"
-                              ip:
-                                type: string
-                                description: IP address of the device
-                              productLine:
-                                type: string
-                                description: "Product line of the device (network, protect, etc.)"
-                              status:
-                                type: string
-                                description: "Current connection status of the device (online, offline, etc.)"
-                              version:
-                                type: string
-                                description: Current firmware version of the device
-                              firmwareStatus:
-                                type: string
-                                description: "Status of device firmware (upToDate, updateAvailable, etc.)"
-                              updateAvailable:
-                                type: string
-                                description: "Version of firmware update available for the device, if any"
-                              isConsole:
-                                type: boolean
-                                description: Indicates if the device is a console device
-                              isManaged:
-                                type: boolean
-                                description: Indicates if the device is managed by the controller
-                              startupTime:
-                                type: string
-                                description: Time when the device was last started in RFC3339 format
-                              adoptionTime:
-                                type: string
-                                description: Time when the device was adopted in RFC3339 format
-                              note:
-                                type: string
-                                description: User-defined notes for the device
-                              uidb:
-                                type: string
-                                description: UI-specific metadata including images and identifiers
-                          description: Array of devices managed by this host
-                        updatedAt:
-                          type: string
-                          description: Last update time in RFC3339 format
-                    description: "Generic response data, specific schema depends on the endpoint"
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-                  nextToken:
-                    type: string
-                    description: Pagination token for fetching the next set of results
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "401":
-          description: Unauthorized
           content:
             application/json:
               schema:
@@ -791,318 +275,6 @@ paths:
                   message:
                     type: string
                     description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "502":
-          description: Bad Gateway
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-  "/v1/isp-metrics/{type}/query":
-    post:
-      operationId: queryispmetrics
-      summary: Query ISP Metrics
-      description: "Retrieves ISP metrics data based on specific query parameters. 5-minute interval metrics are available for at least 24 hours, and 1-hour interval metrics are available for at least 30 days. Note: If the UI account lacks access to all requested sites, a 502 error is returned. If partial access is granted, the response will include status: partialSuccess."
-      tags:
-        - Site Manager
-      parameters:
-        - name: type
-          in: path
-          required: true
-          schema:
-            type: string
-          description: "Specifies whether metrics are returned using `5m` or `1h` intervals"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                sites:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      beginTimestamp:
-                        type: string
-                      hostId:
-                        type: string
-                      endTimestamp:
-                        type: string
-                      siteId:
-                        type: string
-                    required:
-                      - hostId
-                      - siteId
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      metrics:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            metricType:
-                              type: string
-                            periods:
-                              type: array
-                              items:
-                                type: object
-                                properties:
-                                  data:
-                                    type: object
-                                    properties:
-                                      wan:
-                                        type: object
-                                        properties:
-                                          avgLatency:
-                                            type: integer
-                                          download_kbps:
-                                            type: integer
-                                          downtime:
-                                            type: integer
-                                          ispAsn:
-                                            type: string
-                                          ispName:
-                                            type: string
-                                          maxLatency:
-                                            type: integer
-                                          packetLoss:
-                                            type: integer
-                                          upload_kbps:
-                                            type: integer
-                                          uptime:
-                                            type: integer
-                                  metricTime:
-                                    type: string
-                                  version:
-                                    type: string
-                            hostId:
-                              type: string
-                            siteId:
-                              type: string
-                      message:
-                        type: string
-                      status:
-                        type: string
-                    description: "Generic response data, specific schema depends on the endpoint"
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-        "502":
-          description: Bad Gateway
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    description: Error code from upstream
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
-                  message:
-                    type: string
-                    description: Error message
-                  traceId:
-                    type: string
-                    description: Request trace identifier
-  /v1/sd-wan-configs:
-    get:
-      operationId: listsdwanconfigs
-      summary: List SD-WAN Configs
-      description: Retrieves a list of all SD-WAN configurations associated with the UI account making the API call.
-      tags:
-        - Site Manager
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        id:
-                          type: string
-                          description: Unique identifier of the SD-WAN config
-                        name:
-                          type: string
-                          description: Name of the SD-WAN config
-                        type:
-                          type: string
-                          enum:
-                            - sdwan-hbsp
-                          description: Type of SD-WAN config - Currently only supports sdwan-hbsp
-                    description: "Generic response data, specific schema depends on the endpoint"
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code
                   traceId:
                     type: string
                     description: Request trace identifier
@@ -1747,6 +919,834 @@ paths:
                     description: Request trace identifier
         "404":
           description: Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "502":
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+  /v1/devices:
+    get:
+      operationId: listdevices
+      summary: List Devices
+      description: "Retrieves a list of UniFi devices managed by hosts where the UI account making the API call is the owner or a super admin. Note: The structure of the devices.uidb field may vary depending on the UniFi OS or Network Server version. The example provided is based on UniFi OS 4.1.13."
+      tags:
+        - Site Manager
+      parameters:
+        - name: "hostIds[]"
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+          description: List of host IDs to filter the results
+        - name: time
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Last processed timestamp of devices in RFC3339 format
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Number of items to return per page
+        - name: nextToken
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Token for pagination to retrieve the next set of results
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        hostId:
+                          type: string
+                          description: Unique identifier of the host device
+                        hostName:
+                          type: string
+                          description: Name of the host device
+                        devices:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                                description: Unique identifier of the device
+                              mac:
+                                type: string
+                                description: MAC address of the device
+                              name:
+                                type: string
+                                description: User-defined name of the device
+                              model:
+                                type: string
+                                description: Model name of the device
+                              shortname:
+                                type: string
+                                description: "Short identifier of the device model (e.g., UDMPROSE)"
+                              ip:
+                                type: string
+                                description: IP address of the device
+                              productLine:
+                                type: string
+                                description: "Product line of the device (network, protect, etc.)"
+                              status:
+                                type: string
+                                description: "Current connection status of the device (online, offline, etc.)"
+                              version:
+                                type: string
+                                description: Current firmware version of the device
+                              firmwareStatus:
+                                type: string
+                                description: "Status of device firmware (upToDate, updateAvailable, etc.)"
+                              updateAvailable:
+                                type: string
+                                description: "Version of firmware update available for the device, if any"
+                              isConsole:
+                                type: boolean
+                                description: Indicates if the device is a console device
+                              isManaged:
+                                type: boolean
+                                description: Indicates if the device is managed by the controller
+                              startupTime:
+                                type: string
+                                description: Time when the device was last started in RFC3339 format
+                              adoptionTime:
+                                type: string
+                                description: Time when the device was adopted in RFC3339 format
+                              note:
+                                type: string
+                                description: User-defined notes for the device
+                              uidb:
+                                type: string
+                                description: UI-specific metadata including images and identifiers
+                          description: Array of devices managed by this host
+                        updatedAt:
+                          type: string
+                          description: Last update time in RFC3339 format
+                    description: "Generic response data, specific schema depends on the endpoint"
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+                  nextToken:
+                    type: string
+                    description: Pagination token for fetching the next set of results
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "502":
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+  /v1/hosts:
+    get:
+      operationId: listhosts
+      summary: List Hosts
+      description: "Retrieves a list of all hosts associated with the UI account making the API call. Note: The structure of userData and reportedState fields may vary depending on the UniFi OS or Network Server version. The example provided is based on UniFi OS 4.1.13."
+      tags:
+        - Site Manager
+      parameters:
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Number of items to return per page
+        - name: nextToken
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Token for pagination to retrieve the next set of results
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier of the host device
+                        hardwareId:
+                          type: string
+                          description: Hardware identifier of the device
+                        type:
+                          type: string
+                          description: "Type of the device (console, network-server)"
+                        ipAddress:
+                          type: string
+                          description: Current IP address of the device
+                        owner:
+                          type: boolean
+                          description: Indicates if the current user is the owner of this device
+                        isBlocked:
+                          type: boolean
+                          description: Indicates if the device is blocked from cloud access
+                        registrationTime:
+                          type: string
+                          description: Time in RFC3339 format when the device was registered to the cloud
+                        lastConnectionStateChange:
+                          type: string
+                          description: Time in RFC3339 format when the connection state last changed
+                        latestBackupTime:
+                          type: string
+                          description: Time in RFC3339 format of the latest device backup
+                        userData:
+                          type: string
+                          description: User-specific data associated with the device including permissions and role information
+                        reportedState:
+                          type: string
+                          description: "Device's reported state information"
+                    description: "Generic response data, specific schema depends on the endpoint"
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+                  nextToken:
+                    type: string
+                    description: Pagination token for fetching the next set of results
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "502":
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+  /v1/sd-wan-configs:
+    get:
+      operationId: listsdwanconfigs
+      summary: List SD-WAN Configs
+      description: Retrieves a list of all SD-WAN configurations associated with the UI account making the API call.
+      tags:
+        - Site Manager
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier of the SD-WAN config
+                        name:
+                          type: string
+                          description: Name of the SD-WAN config
+                        type:
+                          type: string
+                          enum:
+                            - sdwan-hbsp
+                          description: Type of SD-WAN config - Currently only supports sdwan-hbsp
+                    description: "Generic response data, specific schema depends on the endpoint"
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "502":
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+  /v1/sites:
+    get:
+      operationId: listsites
+      summary: List Sites
+      description: "Retrieves a list of all sites (from hosts running the UniFi Network application) associated with the UI account making the API call. Note: The structure of the meta and statistics fields may vary depending on the UniFi Network version. The example provided is based on UniFi OS 4.1.13."
+      tags:
+        - Site Manager
+      parameters:
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Number of items to return per page
+        - name: nextToken
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Token for pagination to retrieve the next set of results
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        siteId:
+                          type: string
+                          description: Unique identifier of the site
+                        hostId:
+                          type: string
+                          description: Unique identifier of the host device managing this site
+                        meta:
+                          type: string
+                          description: "Site metadata including name, description, timezone, and gateway MAC address. Structure may vary depending on the UniFi Network version"
+                        statistics:
+                          type: string
+                          description: "Site statistics including device counts, client counts, and network performance metrics. Structure may vary depending on the UniFi Network version"
+                        permission:
+                          type: string
+                          description: "Permission level of the current user for this site (admin, readonly, etc.)"
+                        isOwner:
+                          type: boolean
+                          description: Indicates if the current user is the owner of this site
+                    description: "Generic response data, specific schema depends on the endpoint"
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+                  nextToken:
+                    type: string
+                    description: Pagination token for fetching the next set of results
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "502":
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+  "/v1/isp-metrics/{type}/query":
+    post:
+      operationId: queryispmetrics
+      summary: Query ISP Metrics
+      description: "Retrieves ISP metrics data based on specific query parameters. 5-minute interval metrics are available for at least 24 hours, and 1-hour interval metrics are available for at least 30 days. Note: If the UI account lacks access to all requested sites, a 502 error is returned. If partial access is granted, the response will include status: partialSuccess."
+      tags:
+        - Site Manager
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "Specifies whether metrics are returned using `5m` or `1h` intervals"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sites:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      beginTimestamp:
+                        type: string
+                      hostId:
+                        type: string
+                      endTimestamp:
+                        type: string
+                      siteId:
+                        type: string
+                    required:
+                      - hostId
+                      - siteId
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      metrics:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            metricType:
+                              type: string
+                            periods:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  data:
+                                    type: object
+                                    properties:
+                                      wan:
+                                        type: object
+                                        properties:
+                                          avgLatency:
+                                            type: integer
+                                          download_kbps:
+                                            type: integer
+                                          downtime:
+                                            type: integer
+                                          ispAsn:
+                                            type: string
+                                          ispName:
+                                            type: string
+                                          maxLatency:
+                                            type: integer
+                                          packetLoss:
+                                            type: integer
+                                          upload_kbps:
+                                            type: integer
+                                          uptime:
+                                            type: integer
+                                  metricTime:
+                                    type: string
+                                  version:
+                                    type: string
+                            hostId:
+                              type: string
+                            siteId:
+                              type: string
+                      message:
+                        type: string
+                      status:
+                        type: string
+                    description: "Generic response data, specific schema depends on the endpoint"
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    description: Error code from upstream
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code
+                  message:
+                    type: string
+                    description: Error message
+                  traceId:
+                    type: string
+                    description: Request trace identifier
+        "401":
+          description: Unauthorized
           content:
             application/json:
               schema:

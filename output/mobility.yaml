@@ -8,508 +8,6 @@ servers:
 security:
   - apiKey: []
 paths:
-  /v1/mobility/workspaces:
-    get:
-      operationId: listworkspaces
-      summary: List workspaces
-      description: |-
-  Returns all workspaces visible to the authenticated user.
-  Only workspaces with active membership are returned.
-  Scope: read:mobility
-      tags:
-        - Mobility
-      responses:
-        "200":
-          description: OK
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "403":
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-  "/v1/mobility/workspaces/{workspaceID}/admins":
-    get:
-      operationId: listworkspaceadmins
-      summary: List workspace admins
-      description: |-
-  Returns all admins for a workspace with their permission levels.
-  The caller must have active membership. Only mobility permissions are exposed.
-  Admins are sorted: owner first, then active > pending > inactive > declined.
-  Scope: read:mobility
-      tags:
-        - Mobility
-      parameters:
-        - name: workspaceID
-          in: path
-          required: true
-          schema:
-            type: string
-          description: "Workspace UUID. Obtain from API call: GET /v1/mobility/workspaces"
-      responses:
-        "200":
-          description: OK
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "403":
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "404":
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-  "/v1/mobility/workspaces/{workspaceID}/devices":
-    get:
-      operationId: listdevices
-      summary: List devices
-      description: |-
-  Returns a paginated list of devices in the workspace.
-  Each item contains identity and status fields only.
-  Use getDevice for full detail.
-  Scope: read:mobility
-      tags:
-        - Mobility
-      parameters:
-        - name: workspaceID
-          in: path
-          required: true
-          schema:
-            type: string
-          description: "Workspace UUID. Obtain from API call: GET /v1/mobility/workspaces"
-        - name: limit
-          in: query
-          required: false
-          schema:
-            type: integer
-          description: "Maximum records per page. Capped at 200.Default: 200"
-        - name: offset
-          in: query
-          required: false
-          schema:
-            type: integer
-          description: "Number of records to skip.Default: 0"
-      responses:
-        "200":
-          description: OK
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "403":
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "429":
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
-        "500":
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  code:
-                    type: string
-                    enum:
-                      - unauthorized
-                      - forbidden
-                      - bad_request
-                      - rate_limit
-                      - upstream_error
-                      - server_error
-                    description: Machine-readable error code.
-                  httpStatusCode:
-                    type: integer
-                    description: HTTP status code.
-                  message:
-                    type: string
-                    description: Human-readable error description.
-                  traceId:
-                    type: string
-                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
-                required:
-                  - httpStatusCode
-                  - traceId
   "/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}":
     get:
       operationId: getdevice
@@ -1020,6 +518,508 @@ paths:
                   - traceId
         "404":
           description: Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+  "/v1/mobility/workspaces/{workspaceID}/devices":
+    get:
+      operationId: listdevices
+      summary: List devices
+      description: |-
+  Returns a paginated list of devices in the workspace.
+  Each item contains identity and status fields only.
+  Use getDevice for full detail.
+  Scope: read:mobility
+      tags:
+        - Mobility
+      parameters:
+        - name: workspaceID
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "Workspace UUID. Obtain from API call: GET /v1/mobility/workspaces"
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: "Maximum records per page. Capped at 200.Default: 200"
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: "Number of records to skip.Default: 0"
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+  "/v1/mobility/workspaces/{workspaceID}/admins":
+    get:
+      operationId: listworkspaceadmins
+      summary: List workspace admins
+      description: |-
+  Returns all admins for a workspace with their permission levels.
+  The caller must have active membership. Only mobility permissions are exposed.
+  Admins are sorted: owner first, then active > pending > inactive > declined.
+  Scope: read:mobility
+      tags:
+        - Mobility
+      parameters:
+        - name: workspaceID
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "Workspace UUID. Obtain from API call: GET /v1/mobility/workspaces"
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+  /v1/mobility/workspaces:
+    get:
+      operationId: listworkspaces
+      summary: List workspaces
+      description: |-
+  Returns all workspaces visible to the authenticated user.
+  Only workspaces with active membership are returned.
+  Scope: read:mobility
+      tags:
+        - Mobility
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    enum:
+                      - unauthorized
+                      - forbidden
+                      - bad_request
+                      - rate_limit
+                      - upstream_error
+                      - server_error
+                    description: Machine-readable error code.
+                  httpStatusCode:
+                    type: integer
+                    description: HTTP status code.
+                  message:
+                    type: string
+                    description: Human-readable error description.
+                  traceId:
+                    type: string
+                    description: "Matches `X-Request-ID` if provided, otherwise auto-generated."
+                required:
+                  - httpStatusCode
+                  - traceId
+        "403":
+          description: Forbidden
           content:
             application/json:
               schema:

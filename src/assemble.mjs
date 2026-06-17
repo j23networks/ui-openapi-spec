@@ -106,8 +106,19 @@ export function assemble(group, version, ops) {
       version,
       description: `OpenAPI 3.1 specification for the UniFi ${display} API, extracted from https://developer.ui.com/${group}.`,
     },
-    servers: [{ url: group === 'site-manager' || group === 'mobility'
-      ? 'https://api.ui.com' : 'https://{host}/proxy/network/integration', }],
+    servers: [
+      group === 'site-manager' || group === 'mobility'
+        ? { url: 'https://api.ui.com' }
+        : {
+            url: 'https://{host}/proxy/network/integration',
+            variables: {
+              host: {
+                default: 'unifi.local',
+                description: 'Hostname or IP address of your UniFi console/gateway, e.g. 192.168.1.1 or unifi.example.com.',
+              },
+            },
+          },
+    ],
     security: [{ apiKey: [] }],
     paths,
     components: {

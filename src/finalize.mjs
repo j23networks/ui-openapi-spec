@@ -21,7 +21,13 @@ for (const g of groups) {
 const combined = {
   openapi: '3.1.0',
   info: { title: 'UniFi APIs (combined)', version: '1.0.0',
-    description: 'Combined OpenAPI 3.1 spec for UniFi Site Manager, Network, Protect, and Mobility APIs. Extracted from developer.ui.com.' },
+    description: 'Combined OpenAPI 3.1 spec for UniFi Site Manager, Network, Protect, and Mobility APIs. Extracted from developer.ui.com. Each operation carries its own `servers` entry; the root servers below are fallbacks for tools that ignore operation-level servers.' },
+  servers: [
+    { url: 'https://api.ui.com' },
+    { url: 'https://{host}/proxy/network/integration',
+      variables: { host: { default: 'unifi.local', description: 'Hostname or IP of your UniFi console/gateway (Network & Protect only).' } } },
+  ],
+  security: [{ apiKey: [] }],
   paths: {},
   components: { securitySchemes: { apiKey: { type: 'apiKey', in: 'header', name: 'X-API-Key' } }, schemas: {} },
 };

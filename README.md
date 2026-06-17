@@ -26,6 +26,10 @@ document from the rendered DOM.
 - `output/unifi-combined.{json,yaml}` — all four groups merged into one document
   (component schemas namespaced per group to avoid collisions)
 
+> **Using these in Postman, Bruno, Insomnia, or another API client?**
+> See **[docs/IMPORTING.md](docs/IMPORTING.md)** for per-tool import steps, API-key
+> auth setup, and the `{host}` server variable for Network/Protect.
+
 ## How it works
 
 1. **Enumerate** — load each group's landing page, read the sidebar nav to discover
