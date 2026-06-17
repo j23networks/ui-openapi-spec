@@ -18,7 +18,25 @@ document from the rendered DOM.
 | Protect | `/protect` | `https://{host}/proxy/network/integration` | `X-API-Key` |
 | Mobility | `/mobility` | `https://api.ui.com` | `X-API-Key` |
 
-(See `output/*.json` headers for the exact API version each spec was extracted from.)
+## Versions targeted
+
+These specs are **OpenAPI 3.1.0** and were extracted from the documentation
+**Ubiquiti published as of 2026-06-16**. The portal serves version-pinned docs, so each
+spec records the exact API/product version it came from (also in each `output/*.json`
+`info.version` field):
+
+| Group | API version at crawl |
+|-------|----------------------|
+| Site Manager | `v1.0.0` |
+| Network | `v10.3.58` |
+| Protect | `v7.1.83` |
+| Mobility | `v1.0.0` |
+
+> ⚠️ **These will drift.** Ubiquiti revises the APIs as UniFi OS / application releases
+> ship — endpoints, schemas, and the version strings above change over time. Treat this
+> repo as a snapshot. To refresh against the current docs, re-run the crawler (see
+> [Running it](#running-it)); the regenerated `info.version` values tell you which
+> versions the new snapshot captured.
 
 ## Output
 
@@ -78,8 +96,8 @@ to force re-extraction of a single endpoint, or `cache/<group>` for a whole grou
   literal catch-all path syntax; some strict OpenAPI tools may flag `*path`.
 - **String formats** (date-time, uuid, etc.) are not always annotated in the docs and
   are therefore left as plain `string` unless stated.
-- **Version pinned.** Network/Protect specs reflect the version the portal served at
-  crawl time; re-run to refresh.
+- **Version pinned.** Each spec reflects the version the portal served at crawl time
+  (see [Versions targeted](#versions-targeted)); re-run to refresh.
 - **Combined bundle is lossy by necessity.** OpenAPI cannot hold two operations with
   the same path + method. Six cross-group duplicates collapse in `unifi-combined`
   (the 5 generic `connector` endpoints shared by Network/Protect, and `GET /v1/sites`
