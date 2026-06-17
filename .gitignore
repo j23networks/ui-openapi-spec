@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+
+# Per-endpoint extraction cache — regenerable by re-running the crawler
+cache/
+
+# Chrome debugging profile / logs
+*.log
